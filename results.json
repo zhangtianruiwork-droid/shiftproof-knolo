@@ -1,0 +1,836 @@
+{
+  "summary": {
+    "verdicts": {
+      "FEASIBLE_WITH_GAP": 2,
+      "OPTIMAL": 3,
+      "INFEASIBLE": 3
+    },
+    "machine_orders": 448,
+    "job_interleavings": 1564
+  },
+  "cases": [
+    {
+      "id": "rush",
+      "title": "The early stop",
+      "query": "\"Rush order incumbent\"",
+      "note": "The solver stopped with both jobs in sequence. Can a dispatcher safely release this plan? Is there proof that no earlier finish exists?",
+      "instance": {
+        "machines": [
+          "Cut",
+          "Press"
+        ],
+        "jobs": {
+          "J1": [
+            [
+              "Cut",
+              3
+            ],
+            [
+              "Press",
+              2
+            ]
+          ],
+          "J2": [
+            [
+              "Press",
+              2
+            ],
+            [
+              "Cut",
+              2
+            ]
+          ]
+        }
+      },
+      "reported": "TIME_LIMIT",
+      "candidate": {
+        "J1.1": 0,
+        "J1.2": 3,
+        "J2.1": 5,
+        "J2.2": 7
+      },
+      "receipt": "qr_a0f9140f02ce4d2cb663b146",
+      "result": {
+        "feasible": true,
+        "errors": [],
+        "makespan": 9
+      },
+      "proof": {
+        "optimum": 5,
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 3,
+          "J2.1": 0,
+          "J2.2": 3
+        },
+        "orders": 4,
+        "acyclic": 3,
+        "cyclic": 1
+      },
+      "verdict": "FEASIBLE_WITH_GAP",
+      "load_bound": 5,
+      "repair": {
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 3,
+          "J2.1": 1,
+          "J2.2": 3
+        },
+        "edits": 2,
+        "displacement": 8,
+        "optimal_plans": 2,
+        "combinations": 3
+      },
+      "gap_ticks": 4,
+      "second_search": {
+        "id": "rush",
+        "candidate_makespan": 9,
+        "verdict": "suboptimal",
+        "optimum": 5,
+        "schedule": {
+          "J1.1": 0,
+          "J2.1": 0,
+          "J1.2": 3,
+          "J2.2": 3
+        },
+        "interleavings": 6
+      }
+    },
+    {
+      "id": "twin",
+      "title": "Same orders, less waiting",
+      "query": "\"Twin station handoff\"",
+      "note": "The time limit fired again, this time with a different incumbent. Test whether the handoff at tick 3 leaves a positive optimality gap.",
+      "instance": {
+        "machines": [
+          "Cut",
+          "Press"
+        ],
+        "jobs": {
+          "J1": [
+            [
+              "Cut",
+              3
+            ],
+            [
+              "Press",
+              2
+            ]
+          ],
+          "J2": [
+            [
+              "Press",
+              2
+            ],
+            [
+              "Cut",
+              2
+            ]
+          ]
+        }
+      },
+      "reported": "TIME_LIMIT",
+      "candidate": {
+        "J1.1": 0,
+        "J1.2": 3,
+        "J2.1": 0,
+        "J2.2": 3
+      },
+      "receipt": "qr_2aca4f27a4f84160bff10dea",
+      "result": {
+        "feasible": true,
+        "errors": [],
+        "makespan": 5
+      },
+      "proof": {
+        "optimum": 5,
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 3,
+          "J2.1": 0,
+          "J2.2": 3
+        },
+        "orders": 4,
+        "acyclic": 3,
+        "cyclic": 1
+      },
+      "verdict": "OPTIMAL",
+      "load_bound": 5,
+      "repair": {
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 3,
+          "J2.1": 0,
+          "J2.2": 3
+        },
+        "edits": 0,
+        "displacement": 0,
+        "optimal_plans": 2,
+        "combinations": 3
+      },
+      "gap_ticks": 0,
+      "second_search": {
+        "id": "twin",
+        "candidate_makespan": 5,
+        "verdict": "optimal",
+        "optimum": 5,
+        "schedule": {
+          "J1.1": 0,
+          "J2.1": 0,
+          "J1.2": 3,
+          "J2.2": 3
+        },
+        "interleavings": 6
+      }
+    },
+    {
+      "id": "clash",
+      "title": "One cutter, two jobs",
+      "query": "\"Cutter double booking\"",
+      "note": "A spreadsheet shows a short completion time. Check whether the same cutter was promised to two jobs at once.",
+      "instance": {
+        "machines": [
+          "Cut",
+          "Press"
+        ],
+        "jobs": {
+          "J1": [
+            [
+              "Cut",
+              3
+            ],
+            [
+              "Press",
+              2
+            ]
+          ],
+          "J2": [
+            [
+              "Press",
+              2
+            ],
+            [
+              "Cut",
+              2
+            ]
+          ]
+        }
+      },
+      "reported": "OPTIMAL",
+      "candidate": {
+        "J1.1": 0,
+        "J1.2": 3,
+        "J2.1": 0,
+        "J2.2": 2
+      },
+      "receipt": "qr_a237ea3cb6af4fbebd961bc2",
+      "result": {
+        "feasible": false,
+        "errors": [
+          "overlap on Cut at 2 between J1.1 and J2.2"
+        ],
+        "makespan": null
+      },
+      "proof": {
+        "optimum": 5,
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 3,
+          "J2.1": 0,
+          "J2.2": 3
+        },
+        "orders": 4,
+        "acyclic": 3,
+        "cyclic": 1
+      },
+      "verdict": "INFEASIBLE",
+      "load_bound": 5,
+      "repair": {
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 3,
+          "J2.1": 0,
+          "J2.2": 3
+        },
+        "edits": 1,
+        "displacement": 1,
+        "optimal_plans": 2,
+        "combinations": 3
+      },
+      "gap_ticks": null,
+      "second_search": {
+        "id": "clash",
+        "candidate_makespan": null,
+        "verdict": "invalid",
+        "optimum": 5,
+        "schedule": {
+          "J1.1": 0,
+          "J2.1": 0,
+          "J1.2": 3,
+          "J2.2": 3
+        },
+        "interleavings": 6
+      }
+    },
+    {
+      "id": "route",
+      "title": "The missing dependency",
+      "query": "\"Broken routing sequence\"",
+      "note": "Both machine calendars look clear. Check the route order of J1 before quoting the finish time.",
+      "instance": {
+        "machines": [
+          "Cut",
+          "Press"
+        ],
+        "jobs": {
+          "J1": [
+            [
+              "Cut",
+              3
+            ],
+            [
+              "Press",
+              2
+            ]
+          ],
+          "J2": [
+            [
+              "Press",
+              2
+            ],
+            [
+              "Cut",
+              2
+            ]
+          ]
+        }
+      },
+      "reported": "FEASIBLE",
+      "candidate": {
+        "J1.1": 0,
+        "J1.2": 2,
+        "J2.1": 0,
+        "J2.2": 3
+      },
+      "receipt": "qr_49d967cf9028484fb4bd99de",
+      "result": {
+        "feasible": false,
+        "errors": [
+          "precedence J1.1 ends at 3 after J1.2 starts at 2"
+        ],
+        "makespan": null
+      },
+      "proof": {
+        "optimum": 5,
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 3,
+          "J2.1": 0,
+          "J2.2": 3
+        },
+        "orders": 4,
+        "acyclic": 3,
+        "cyclic": 1
+      },
+      "verdict": "INFEASIBLE",
+      "load_bound": 5,
+      "repair": {
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 3,
+          "J2.1": 0,
+          "J2.2": 3
+        },
+        "edits": 1,
+        "displacement": 1,
+        "optimal_plans": 2,
+        "combinations": 3
+      },
+      "gap_ticks": null,
+      "second_search": {
+        "id": "route",
+        "candidate_makespan": null,
+        "verdict": "invalid",
+        "optimum": 5,
+        "schedule": {
+          "J1.1": 0,
+          "J2.1": 0,
+          "J1.2": 3,
+          "J2.2": 3
+        },
+        "interleavings": 6
+      }
+    },
+    {
+      "id": "return",
+      "title": "Returning to the mill",
+      "query": "\"Reentrant milling pass\"",
+      "note": "Job J1 visits the mill twice. A station-level summary might hide the second visit. Audit each operation separately.",
+      "instance": {
+        "machines": [
+          "Mill",
+          "Coat"
+        ],
+        "jobs": {
+          "J1": [
+            [
+              "Mill",
+              2
+            ],
+            [
+              "Coat",
+              3
+            ],
+            [
+              "Mill",
+              1
+            ]
+          ],
+          "J2": [
+            [
+              "Coat",
+              2
+            ],
+            [
+              "Mill",
+              3
+            ]
+          ],
+          "J3": [
+            [
+              "Mill",
+              1
+            ],
+            [
+              "Coat",
+              1
+            ]
+          ]
+        }
+      },
+      "reported": "FEASIBLE",
+      "candidate": {
+        "J1.1": 0,
+        "J1.2": 2,
+        "J1.3": 6,
+        "J2.1": 0,
+        "J2.2": 3,
+        "J3.1": 2,
+        "J3.2": 5
+      },
+      "receipt": "qr_4b9e1baa26854637a2b39d26",
+      "result": {
+        "feasible": true,
+        "errors": [],
+        "makespan": 7
+      },
+      "proof": {
+        "optimum": 7,
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 2,
+          "J1.3": 6,
+          "J2.1": 0,
+          "J2.2": 2,
+          "J3.1": 5,
+          "J3.2": 6
+        },
+        "orders": 144,
+        "acyclic": 42,
+        "cyclic": 102
+      },
+      "verdict": "OPTIMAL",
+      "load_bound": 7,
+      "repair": {
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 2,
+          "J1.3": 6,
+          "J2.1": 0,
+          "J2.2": 3,
+          "J3.1": 2,
+          "J3.2": 5
+        },
+        "edits": 0,
+        "displacement": 0,
+        "optimal_plans": 9,
+        "combinations": 504
+      },
+      "gap_ticks": 0,
+      "second_search": {
+        "id": "return",
+        "candidate_makespan": 7,
+        "verdict": "optimal",
+        "optimum": 7,
+        "schedule": {
+          "J1.1": 0,
+          "J2.1": 0,
+          "J1.2": 2,
+          "J2.2": 2,
+          "J3.1": 5,
+          "J1.3": 6,
+          "J3.2": 6
+        },
+        "interleavings": 210
+      }
+    },
+    {
+      "id": "orphan",
+      "title": "The omitted second pass",
+      "query": "\"Missing mill operation\"",
+      "note": "An export grouped operations by job and station. It omitted the second mill operation on J1. Is the reported success reliable?",
+      "instance": {
+        "machines": [
+          "Mill",
+          "Coat"
+        ],
+        "jobs": {
+          "J1": [
+            [
+              "Mill",
+              2
+            ],
+            [
+              "Coat",
+              3
+            ],
+            [
+              "Mill",
+              1
+            ]
+          ],
+          "J2": [
+            [
+              "Coat",
+              2
+            ],
+            [
+              "Mill",
+              3
+            ]
+          ],
+          "J3": [
+            [
+              "Mill",
+              1
+            ],
+            [
+              "Coat",
+              1
+            ]
+          ]
+        }
+      },
+      "reported": "OPTIMAL",
+      "candidate": {
+        "J1.1": 0,
+        "J1.2": 2,
+        "J2.1": 0,
+        "J2.2": 3,
+        "J3.1": 2,
+        "J3.2": 5
+      },
+      "receipt": "qr_cc48b804018044cb8ea91fd2",
+      "result": {
+        "feasible": false,
+        "errors": [
+          "missing operation J1.3"
+        ],
+        "makespan": null
+      },
+      "proof": {
+        "optimum": 7,
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 2,
+          "J1.3": 6,
+          "J2.1": 0,
+          "J2.2": 2,
+          "J3.1": 5,
+          "J3.2": 6
+        },
+        "orders": 144,
+        "acyclic": 42,
+        "cyclic": 102
+      },
+      "verdict": "INFEASIBLE",
+      "load_bound": 7,
+      "repair": {
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 2,
+          "J1.3": 6,
+          "J2.1": 0,
+          "J2.2": 3,
+          "J3.1": 2,
+          "J3.2": 5
+        },
+        "edits": 1,
+        "displacement": 0,
+        "optimal_plans": 9,
+        "combinations": 504
+      },
+      "gap_ticks": null,
+      "second_search": {
+        "id": "orphan",
+        "candidate_makespan": null,
+        "verdict": "invalid",
+        "optimum": 7,
+        "schedule": {
+          "J1.1": 0,
+          "J2.1": 0,
+          "J1.2": 2,
+          "J2.2": 2,
+          "J3.1": 5,
+          "J1.3": 6,
+          "J3.2": 6
+        },
+        "interleavings": 210
+      }
+    },
+    {
+      "id": "batch",
+      "title": "The Friday batch",
+      "query": "\"Friday bottleneck bound\"",
+      "note": "An operator sequenced three jobs on three resources and certified the plan from a machine-load bound. Is that enough?",
+      "instance": {
+        "machines": [
+          "Cut",
+          "Press",
+          "Pack"
+        ],
+        "jobs": {
+          "J1": [
+            [
+              "Cut",
+              3
+            ],
+            [
+              "Press",
+              2
+            ],
+            [
+              "Pack",
+              2
+            ]
+          ],
+          "J2": [
+            [
+              "Cut",
+              2
+            ],
+            [
+              "Pack",
+              1
+            ],
+            [
+              "Press",
+              4
+            ]
+          ],
+          "J3": [
+            [
+              "Press",
+              4
+            ],
+            [
+              "Pack",
+              3
+            ]
+          ]
+        }
+      },
+      "reported": "OPTIMAL",
+      "candidate": {
+        "J1.1": 0,
+        "J1.2": 4,
+        "J1.3": 6,
+        "J2.1": 3,
+        "J2.2": 5,
+        "J2.3": 6,
+        "J3.1": 0,
+        "J3.2": 8
+      },
+      "receipt": "qr_17c93c8964ca4d3a90e33b5d",
+      "result": {
+        "feasible": true,
+        "errors": [],
+        "makespan": 11
+      },
+      "proof": {
+        "optimum": 11,
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 4,
+          "J1.3": 6,
+          "J2.1": 3,
+          "J2.2": 5,
+          "J2.3": 6,
+          "J3.1": 0,
+          "J3.2": 8
+        },
+        "orders": 72,
+        "acyclic": 44,
+        "cyclic": 28
+      },
+      "verdict": "OPTIMAL",
+      "load_bound": 10,
+      "repair": {
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 4,
+          "J1.3": 6,
+          "J2.1": 3,
+          "J2.2": 5,
+          "J2.3": 6,
+          "J3.1": 0,
+          "J3.2": 8
+        },
+        "edits": 0,
+        "displacement": 0,
+        "optimal_plans": 32,
+        "combinations": 18375
+      },
+      "gap_ticks": 0,
+      "second_search": {
+        "id": "batch",
+        "candidate_makespan": 11,
+        "verdict": "optimal",
+        "optimum": 11,
+        "schedule": {
+          "J1.1": 0,
+          "J2.1": 3,
+          "J2.2": 5,
+          "J3.1": 0,
+          "J1.2": 4,
+          "J1.3": 6,
+          "J2.3": 6,
+          "J3.2": 8
+        },
+        "interleavings": 560
+      }
+    },
+    {
+      "id": "late",
+      "title": "The overtime claim",
+      "query": "\"Overtime export audit\"",
+      "note": "This export reports an optimum of 13 ticks. Would taking two extra ticks be unavoidable? Check the full order set before authorizing overtime.",
+      "instance": {
+        "machines": [
+          "Cut",
+          "Press",
+          "Pack"
+        ],
+        "jobs": {
+          "J1": [
+            [
+              "Cut",
+              3
+            ],
+            [
+              "Press",
+              2
+            ],
+            [
+              "Pack",
+              2
+            ]
+          ],
+          "J2": [
+            [
+              "Cut",
+              2
+            ],
+            [
+              "Pack",
+              1
+            ],
+            [
+              "Press",
+              4
+            ]
+          ],
+          "J3": [
+            [
+              "Press",
+              4
+            ],
+            [
+              "Pack",
+              3
+            ]
+          ]
+        }
+      },
+      "reported": "OPTIMAL",
+      "candidate": {
+        "J1.1": 0,
+        "J1.2": 3,
+        "J1.3": 5,
+        "J2.1": 3,
+        "J2.2": 7,
+        "J2.3": 9,
+        "J3.1": 5,
+        "J3.2": 9
+      },
+      "receipt": "qr_53e81ed0f6fc41f2baccc762",
+      "result": {
+        "feasible": true,
+        "errors": [],
+        "makespan": 13
+      },
+      "proof": {
+        "optimum": 11,
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 4,
+          "J1.3": 6,
+          "J2.1": 3,
+          "J2.2": 5,
+          "J2.3": 6,
+          "J3.1": 0,
+          "J3.2": 8
+        },
+        "orders": 72,
+        "acyclic": 44,
+        "cyclic": 28
+      },
+      "verdict": "FEASIBLE_WITH_GAP",
+      "load_bound": 10,
+      "repair": {
+        "schedule": {
+          "J1.1": 0,
+          "J1.2": 4,
+          "J1.3": 6,
+          "J2.1": 3,
+          "J2.2": 5,
+          "J2.3": 7,
+          "J3.1": 0,
+          "J3.2": 8
+        },
+        "edits": 6,
+        "displacement": 12,
+        "optimal_plans": 32,
+        "combinations": 18375
+      },
+      "gap_ticks": 2,
+      "second_search": {
+        "id": "late",
+        "candidate_makespan": 13,
+        "verdict": "suboptimal",
+        "optimum": 11,
+        "schedule": {
+          "J1.1": 0,
+          "J2.1": 3,
+          "J2.2": 5,
+          "J3.1": 0,
+          "J1.2": 4,
+          "J1.3": 6,
+          "J2.3": 6,
+          "J3.2": 8
+        },
+        "interleavings": 560
+      }
+    }
+  ]
+}

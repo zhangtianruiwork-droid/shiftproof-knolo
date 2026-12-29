@@ -1,0 +1,24 @@
+{
+  "output": "./.local/build",
+  "grokHome": "./.local/empty",
+  "agentId": "box",
+  "agents": [
+    "box"
+  ],
+  "scopes": {
+    "files": {
+      "roots": [
+        "./knowledge"
+      ]
+    },
+    "skills": {
+      "roots": []
+    },
+    "memory": {
+      "roots": []
+    },
+    "transcripts": {
+      "roots": []
+    }
+  }
+}
